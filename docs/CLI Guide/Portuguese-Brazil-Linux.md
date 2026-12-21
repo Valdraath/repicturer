@@ -169,7 +169,7 @@ reduzir ruído, e o resto é reduzir ruído e ampliar.
 
 | Opção | Significado |
 |---|---|
-| `-m`, `--model path` | pasta do modelo (padrão `models-cunet`). O motor segue a pasta: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` são waifu2x; `models-realcugan-se / -pro / -nose` são Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` são Real-ESRGAN |
+| `-m`, `--model path` | pasta do modelo (padrão `models-cunet`). O motor segue a pasta: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` são waifu2x; `models-realcugan-se / -pro / -nose` são Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-nomos2-otf`, `models-nomoswebphoto`, `models-bsrgan`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` são Real-ESRGAN |
 | `-n`, `--noise-level n` | nível de ruído `-1` (nenhum), `0`-`3` (padrão 0). Real-CUGAN: 0 = conservador. Real-ESRGAN General: força da redução de ruído; LSDIR Compact: nível de limpeza; NMKD Siax: o nível de detalhe 0-3; os outros modelos Real-ESRGAN limpam sozinhos |
 | `-t`, `--split-size t` | `0` = automático (padrão), `1` = sem divisão (a imagem inteira como 1 bloco), `2`-`512` = blocos desse tamanho; um valor por GPU com várias GPUs (`0,0`) |
 | `-c`, `--sync-gap n` | Sync gap do Real-CUGAN `0`-`3` (padrão 3, 0 = desligado) |

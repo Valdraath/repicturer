@@ -68,6 +68,9 @@ static const BuiltinModel g_builtinModels[] = {
     {"models-lsdir-compact", "lsdir-compact", "ModelLSDIR_Compact", "LSDIR Compact - photo / 3D render (fast, adjustable cleanup)", "LSDIR-Compact", EngineRealESRGAN},
     {"models-realesrnet-x4plus", "realesrnet-x4plus", "ModelRealESRNet_x4plus", "RealESRNet x4plus - photo / 3D render (faithful)", "RealESRNet-x4plus", EngineRealESRGAN},
     {"models-realesrgan-x4plus", "realesrgan-x4plus", "ModelRealESRGAN_x4plus", "Real-ESRGAN x4plus - photo / realistic 3D (good)", "RealESRGAN-x4plus", EngineRealESRGAN},
+    {"models-bsrgan", "bsrgan", "ModelBSRGAN", "BSRGAN - photo (2x, strong denoise)", "BSRGAN", EngineRealESRGAN},
+    {"models-nomos2-otf", "nomos2-otf", "ModelNomos2_otf", "Nomos2 otf - photo (only good in special cases)", "Nomos2-otf", EngineRealESRGAN},
+    {"models-nomoswebphoto", "nomoswebphoto", "ModelNomosWebPhoto", "NomosWebPhoto - noisy photo (only good in special cases)", "NomosWebPhoto", EngineRealESRGAN},
     {"models-realesrgan-x4plus-anime", "realesrgan-x4plus-anime", "ModelRealESRGAN_x4plus_anime", "Real-ESRGAN x4plus anime - illustration (strong)", "RealESRGAN-x4plus-anime", EngineRealESRGAN},
     {"models-realesr-animevideov3", "realesr-animevideov3", "ModelRealESR_animevideov3", "Real-ESRGAN animevideo v3 - anime frames (fast)", "RealESR-animevideov3", EngineRealESRGAN},
     {"models-cunet", "cunet", "ModelW2X_CUnet", "waifu2x CUnet - illustration (faithful)", "CUnet", EngineWaifu2x},
@@ -2067,6 +2070,24 @@ void DialogEvent::Create(int argc, char** argv)
     PruneRememberedFolders();
 
     isSetInitCrop = false;
+
+    // images / folders given on the command line (Explorer "Open with", a file manager's %F, another program's
+    // "Edit in ...", RePicturer "photo.tif"): taken like the Browse button takes them, checked like a drop
+    std::vector<std::string> startPaths;
+    for (int i = 1; i < argc; i++)
+        if (argv[i] && argv[i][0])
+        {
+            // typed relative to the terminal's folder: made absolute, the converter runs in another folder
+            std::error_code ec;
+            const fs::path abs = fs::absolute(U8Path(argv[i]), ec);
+            startPaths.push_back(ec ? std::string(argv[i]) : PathU8(abs.lexically_normal()));
+        }
+    if (!startPaths.empty())
+    {
+        const std::string err = CheckInputPaths(startPaths);
+        if (!err.empty()) MessageBox(err, L("MessageTitleError"), IconWarning);
+        else ApplyPicked(1, startPaths);
+    }
 }
 
 // ============================================================================ drawing helpers
@@ -3524,11 +3545,13 @@ namespace
          "-"},
         {"Real-life photos (clean or lightly compressed)",
          "NMKD Superscale (natural detail)",
-         "NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise)",
+         "NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise), "
+         "BSRGAN (2x, strong denoise), Nomos2 otf (only good in special cases: clean, detailed photos)",
          "the anime / illustration models (painted look)"},
         {"Noisy or grainy photos, low-light shots",
          "Real-ESRGAN General (denoise Level 2-3)",
-         "NMKD Superscale, Real-ESRGAN x4plus",
+         "NMKD Superscale, Real-ESRGAN x4plus, BSRGAN (2x), "
+         "NomosWebPhoto (only good in special cases: camera / phone noise in an otherwise good photo)",
          "NMKD Siax (keeps and sharpens the noise)"},
         {"JPEG-damaged, web or social media photos",
          "Nomos8kSC (repairs JPEG / compression)",
@@ -3620,6 +3643,23 @@ namespace
          "cannot be turned down: it can wax skin and fabric or invent small details. If it wipes out details, use NMKD Superscale, "
          "Real-ESRGAN General or RealESRNet x4plus. 2x uses the official native 2x network (x2plus), about 4 times faster than 4x; "
          "3x runs the 4x network and shrinks the result. Very slow on CPU (minutes per image)."},
+        {"BSRGAN", "ESRGAN (cszn, 2021, Apache-2.0)", "2x",
+         "no levels - built-in cleanup of noise, blur and JPEG",
+         "slow (heavy network, like Real-ESRGAN x4plus)",
+         "Research model (BSRGAN, ICCV 2021) trained on real-world damage: noise, blur and JPEG. A second native 2x photo model "
+         "next to Real-ESRGAN x2plus, with a similar strong denoise and a slightly different look. 3x and 4x run the 2x network twice."},
+        {"Nomos2 otf", "ESRGAN (Helaman, 2024, CC-BY-4.0)", "4x only",
+         "no levels - built-in cleanup of noise and compression",
+         "slow (heavy network, like Real-ESRGAN x4plus)",
+         "Only good in special cases. A newer photo model from the author of Nomos8kSC: on clean, detailed photos (fur, hair, plants) "
+         "it gives more detail than Nomos8kSC, but it can look harsh, and on small or badly damaged images it keeps JPEG blocks "
+         "and adds texture. Use Nomos8kSC for those."},
+        {"NomosWebPhoto", "ESRGAN (Helaman, 2024, CC-BY-4.0)", "4x only",
+         "no levels - built-in repair of noise, lens blur and JPEG / WebP",
+         "slow (heavy network, like Real-ESRGAN x4plus)",
+         "Only good in special cases. Trained on realistic camera noise, lens blur and JPEG / WebP re-compression: on noisy camera "
+         "or phone photos in otherwise good shape it removes the noise very cleanly, but on old, tiny or badly damaged images it adds "
+         "speckles or a cracked-paint texture and keeps JPEG blocks. Use Nomos8kSC or Real-ESRGAN x4plus for those."},
         {"Real-ESRGAN x4plus anime", "Real-ESRGAN (Tencent ARC, 2021)", "4x only",
          "no levels - built-in restoration",
          "fast (small 6-block network)",

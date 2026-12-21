@@ -159,7 +159,7 @@ repicturer-cli.exe -i art.png -o art-2x.png -g -1 -j 1:8:2
 
 | Option | Meaning |
 |---|---|
-| `-m`, `--model path` | model folder (default `models-cunet`). The engine follows the folder: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` are waifu2x; `models-realcugan-se / -pro / -nose` are Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` are Real-ESRGAN |
+| `-m`, `--model path` | model folder (default `models-cunet`). The engine follows the folder: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` are waifu2x; `models-realcugan-se / -pro / -nose` are Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-nomos2-otf`, `models-nomoswebphoto`, `models-bsrgan`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` are Real-ESRGAN |
 | `-n`, `--noise-level n` | denoise level `-1` (none), `0`-`3` (default 0). Real-CUGAN: 0 = conservative. Real-ESRGAN General: denoise strength; LSDIR Compact: cleanup level; NMKD Siax: the detail level 0-3; the other Real-ESRGAN models clean up by themselves |
 | `-t`, `--split-size t` | `0` = automatic (default), `1` = no split (the whole picture as 1 tile), `2`-`512` = tiles of that size; one value per GPU with several GPUs (`0,0`) |
 | `-c`, `--sync-gap n` | Real-CUGAN sync gap `0`-`3` (default 3, 0 = off) |

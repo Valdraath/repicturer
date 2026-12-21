@@ -159,7 +159,7 @@ repicturer-cli.exe -i art.png -o art-2x.png -g -1 -j 1:8:2
 
 | 옵션 | 의미 |
 |---|---|
-| `-m`, `--model path` | 모델 폴더 (기본값 `models-cunet`). 엔진은 폴더로 정해집니다: `models-cunet`, `models-upconv_7_*`, `models-upresnet10`은 waifu2x, `models-realcugan-se / -pro / -nose`는 Real-CUGAN, `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-lsdir-compact`, `models-nmkd-siax / -superscale`는 Real-ESRGAN |
+| `-m`, `--model path` | 모델 폴더 (기본값 `models-cunet`). 엔진은 폴더로 정해집니다: `models-cunet`, `models-upconv_7_*`, `models-upresnet10`은 waifu2x, `models-realcugan-se / -pro / -nose`는 Real-CUGAN, `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-nomos2-otf`, `models-nomoswebphoto`, `models-bsrgan`, `models-lsdir-compact`, `models-nmkd-siax / -superscale`는 Real-ESRGAN |
 | `-n`, `--noise-level n` | 노이즈 제거 레벨 `-1`(없음), `0`-`3` (기본값 0). Real-CUGAN: 0 = 보수적. Real-ESRGAN General: 노이즈 제거 강도. LSDIR Compact: 정리 강도. NMKD Siax: 디테일 레벨 0-3. 다른 Real-ESRGAN 모델은 스스로 정리합니다 |
 | `-t`, `--split-size t` | `0` = 자동(기본값), `1` = 분할 안 함(이미지 전체를 타일 1개로), `2`-`512` = 그 크기의 타일. GPU가 여러 개면 GPU마다 값 하나 (`0,0`) |
 | `-c`, `--sync-gap n` | Real-CUGAN의 Sync gap `0`-`3` (기본값 3, 0 = 끄기) |

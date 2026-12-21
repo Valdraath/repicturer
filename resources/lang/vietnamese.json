@@ -184,6 +184,9 @@
 "ModelRealCUGAN_Pro":"Real-CUGAN Pro - tranh vẽ / anime (sắc nét hơn)",
 "ModelRealCUGAN_NoSE":"Real-CUGAN NoSE - tranh vẽ, không khử nhiễu",
 "ModelRealESRGAN_x4plus":"Real-ESRGAN x4plus - ảnh chụp / 3D chân thực (tốt)",
+"ModelBSRGAN":"BSRGAN - ảnh chụp (2x, khử nhiễu mạnh)",
+"ModelNomos2_otf":"Nomos2 otf - ảnh chụp (chỉ tốt trong một số trường hợp đặc biệt)",
+"ModelNomosWebPhoto":"NomosWebPhoto - ảnh chụp bị nhiễu (chỉ tốt trong một số trường hợp đặc biệt)",
 "ModelRealESRGAN_x4plus_anime":"Real-ESRGAN x4plus anime - tranh vẽ (mạnh)",
 "ModelRealESR_animevideov3":"Real-ESRGAN animevideo v3 - khung hình anime (nhanh)",
 "ModelW2X_CUnet":"waifu2x CUnet - tranh vẽ (giống gốc)",
@@ -396,7 +399,6 @@
 "Balanced":"Cân bằng",
 "Detailed":"Chi tiết",
 "Maximum":"Tối đa",
-"NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise)":"NMKD Siax (sắc nét hơn, chỉnh được độ chi tiết), LSDIR Compact (nhanh), Real-ESRGAN General (nhanh, chỉnh được mức khử nhiễu), RealESRNet x4plus (sát ảnh gốc nhất), Real-ESRGAN x4plus (khử nhiễu mạnh)",
 "Real-ESRGAN x4plus, Real-ESRGAN General (denoise Level 2-3), LSDIR Compact (denoise Level 0-1)":"Real-ESRGAN x4plus, Real-ESRGAN General (mức khử nhiễu 2-3), LSDIR Compact (mức khử nhiễu 0-1)",
 "NMKD Siax (crisp textures, adjustable detail)":"NMKD Siax (texture sắc nét, chỉnh được độ chi tiết)",
 "no denoise levels - light built-in cleanup. Detail level: Faithful / Balanced / Detailed / Maximum = 40 / 60 / 80 / 100 % Siax":"Không có mức khử nhiễu - tích hợp sẵn làm sạch nhẹ. Mức chi tiết: Trung thực / Cân bằng / Chi tiết / Tối đa = 40 / 60 / 80 / 100 % Siax",
@@ -577,5 +579,14 @@
 "Split size accepts a whole number from 0 to %d only, without leading zeros.\n0 = automatic, 1 = no split.":"Kích thước tile chỉ nhận số nguyên từ 0 đến %d, không có số 0 ở đầu.\n0 = tự động, 1 = không chia.",
 "Thread(s) accepts a whole number from 1 to %d only, without leading zeros.":"Luồng chỉ nhận số nguyên từ 1 đến %d, không có số 0 ở đầu.",
 "invalid split-size argument (0-512)":"Tham số split-size không hợp lệ (0-512)",
-"invalid threads argument (process 1-20)":"Tham số threads không hợp lệ (xử lý 1-20)"
+"invalid threads argument (process 1-20)":"Tham số threads không hợp lệ (xử lý 1-20)",
+"NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise), BSRGAN (2x, strong denoise), Nomos2 otf (only good in special cases: clean, detailed photos)":"NMKD Siax (sắc nét hơn, chỉnh được độ chi tiết), LSDIR Compact (nhanh), Real-ESRGAN General (nhanh, chỉnh được mức khử nhiễu), RealESRNet x4plus (sát ảnh gốc nhất), Real-ESRGAN x4plus (khử nhiễu mạnh), BSRGAN (2x, khử nhiễu mạnh), Nomos2 otf (chỉ tốt trong một số trường hợp đặc biệt: ảnh chụp sạch, nhiều chi tiết)",
+"NMKD Superscale, Real-ESRGAN x4plus, BSRGAN (2x), NomosWebPhoto (only good in special cases: camera / phone noise in an otherwise good photo)":"NMKD Superscale, Real-ESRGAN x4plus, BSRGAN (2x), NomosWebPhoto (chỉ tốt trong một số trường hợp đặc biệt: ảnh chụp từ máy ảnh / điện thoại bị nhiễu nhưng còn lại đều tốt)",
+"ESRGAN (Helaman, 2024, CC-BY-4.0)":"ESRGAN (Helaman, 2024, CC-BY-4.0)",
+"ESRGAN (cszn, 2021, Apache-2.0)":"ESRGAN (cszn, 2021, Apache-2.0)",
+"no levels - built-in cleanup of noise, blur and JPEG":"Không có mức - tích hợp sẵn khử nhiễu, mờ và lỗi JPEG",
+"no levels - built-in repair of noise, lens blur and JPEG / WebP":"Không có mức - tích hợp sẵn sửa nhiễu, mờ do ống kính và lỗi JPEG / WebP",
+"Research model (BSRGAN, ICCV 2021) trained on real-world damage: noise, blur and JPEG. A second native 2x photo model next to Real-ESRGAN x2plus, with a similar strong denoise and a slightly different look. 3x and 4x run the 2x network twice.":"Model nghiên cứu (BSRGAN, ICCV 2021), được huấn luyện trên các lỗi ảnh ngoài đời thật: nhiễu, mờ và JPEG. Là model ảnh chụp 2x gốc thứ hai bên cạnh Real-ESRGAN x2plus, khử nhiễu mạnh tương tự nhưng cho kết quả hơi khác. 3x và 4x chạy mạng 2x hai lần.",
+"Only good in special cases. A newer photo model from the author of Nomos8kSC: on clean, detailed photos (fur, hair, plants) it gives more detail than Nomos8kSC, but it can look harsh, and on small or badly damaged images it keeps JPEG blocks and adds texture. Use Nomos8kSC for those.":"Chỉ tốt trong một số trường hợp đặc biệt. Model ảnh chụp mới hơn của tác giả Nomos8kSC: với ảnh chụp sạch, nhiều chi tiết (lông, tóc, cây cỏ), nó cho nhiều chi tiết hơn Nomos8kSC nhưng có thể trông gắt, còn với ảnh nhỏ hoặc hỏng nặng thì nó giữ lại các khối JPEG và thêm texture. Với những ảnh đó, hãy dùng Nomos8kSC.",
+"Only good in special cases. Trained on realistic camera noise, lens blur and JPEG / WebP re-compression: on noisy camera or phone photos in otherwise good shape it removes the noise very cleanly, but on old, tiny or badly damaged images it adds speckles or a cracked-paint texture and keeps JPEG blocks. Use Nomos8kSC or Real-ESRGAN x4plus for those.":"Chỉ tốt trong một số trường hợp đặc biệt. Được huấn luyện với nhiễu máy ảnh thật, mờ do ống kính và nén lại JPEG / WebP: với ảnh chụp từ máy ảnh hoặc điện thoại bị nhiễu nhưng còn lại đều tốt, nó khử nhiễu rất sạch; nhưng với ảnh cũ, rất nhỏ hoặc hỏng nặng thì nó tạo ra các đốm màu hoặc vân như sơn nứt và giữ lại các khối JPEG. Với những ảnh đó, hãy dùng Nomos8kSC hoặc Real-ESRGAN x4plus."
 }

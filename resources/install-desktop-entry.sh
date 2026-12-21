@@ -14,7 +14,7 @@ Path=$DIR
 Icon=$DIR/icon.png
 Terminal=false
 Categories=Graphics;RasterGraphics;
-MimeType=image/png;image/jpeg;image/webp;image/bmp;image/tiff;image/x-tga;
+MimeType=image/png;image/jpeg;image/webp;image/bmp;image/tiff;image/x-tga;image/gif;
 StartupWMClass=RePicturer
 EOF
 chmod +x "$APPS/repicturer.desktop"

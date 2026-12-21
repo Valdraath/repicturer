@@ -169,7 +169,7 @@ GPU は **Vulkan** で使います: `libvulkan1` と Mesa の Vulkan ドライ�
 
 | オプション | 意味 |
 |---|---|
-| `-m`, `--model path` | モデルのフォルダー (既定 `models-cunet`)。エンジンはフォルダーで決まります: `models-cunet`、`models-upconv_7_*`、`models-upresnet10` は waifu2x、`models-realcugan-se / -pro / -nose` は Real-CUGAN、`models-realesrgan-*`、`models-realesr-*`、`models-realesrnet-x4plus`、`models-nomos8ksc`、`models-lsdir-compact`、`models-nmkd-siax / -superscale` は Real-ESRGAN |
+| `-m`, `--model path` | モデルのフォルダー (既定 `models-cunet`)。エンジンはフォルダーで決まります: `models-cunet`、`models-upconv_7_*`、`models-upresnet10` は waifu2x、`models-realcugan-se / -pro / -nose` は Real-CUGAN、`models-realesrgan-*`、`models-realesr-*`、`models-realesrnet-x4plus`、`models-nomos8ksc`、`models-nomos2-otf`、`models-nomoswebphoto`、`models-bsrgan`、`models-lsdir-compact`、`models-nmkd-siax / -superscale` は Real-ESRGAN |
 | `-n`, `--noise-level n` | ノイズ除去レベル `-1` (なし)、`0`-`3` (既定 0)。Real-CUGAN: 0 = 保守的。Real-ESRGAN General: ノイズ除去の強さ。LSDIR Compact: 補正の強さ。NMKD Siax: ディテールレベル 0-3。ほかの Real-ESRGAN モデルは自動で補正します |
 | `-t`, `--split-size t` | `0` = 自動 (既定)、`1` = 分割しない (画像全体を 1 タイル)、`2`-`512` = そのサイズのタイル。複数 GPU では GPU ごとに 1 つ (`0,0`) |
 | `-c`, `--sync-gap n` | Real-CUGAN の Sync gap `0`-`3` (既定 3、0 = オフ) |

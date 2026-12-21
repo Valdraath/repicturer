@@ -184,6 +184,9 @@
 "ModelRealCUGAN_Pro":"Real-CUGAN Pro - イラスト / アニメ (よりシャープ)",
 "ModelRealCUGAN_NoSE":"Real-CUGAN NoSE - イラスト、ノイズ除去なし",
 "ModelRealESRGAN_x4plus":"Real-ESRGAN x4plus - 写真 / リアルな 3D（良好）",
+"ModelBSRGAN":"BSRGAN - 写真（2x、強いノイズ除去）",
+"ModelNomos2_otf":"Nomos2 otf - 写真（特定の場合のみ有効）",
+"ModelNomosWebPhoto":"NomosWebPhoto - ノイズのある写真（特定の場合のみ有効）",
 "ModelRealESRGAN_x4plus_anime":"Real-ESRGAN x4plus anime - イラスト (強力)",
 "ModelRealESR_animevideov3":"Real-ESRGAN animevideo v3 - アニメのフレーム (高速)",
 "ModelW2X_CUnet":"waifu2x CUnet - イラスト (忠実)",
@@ -396,7 +399,6 @@
 "Balanced":"バランス",
 "Detailed":"精細",
 "Maximum":"最大",
-"NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise)":"NMKD Siax（よりシャープ、ディテール調整可）、LSDIR Compact（高速）、Real-ESRGAN General（高速、ノイズ除去を調整可）、RealESRNet x4plus（最も原画に忠実）、Real-ESRGAN x4plus（強いノイズ除去）",
 "Real-ESRGAN x4plus, Real-ESRGAN General (denoise Level 2-3), LSDIR Compact (denoise Level 0-1)":"Real-ESRGAN x4plus、Real-ESRGAN General（ノイズ除去レベル 2-3）、LSDIR Compact（ノイズ除去レベル 0-1）",
 "NMKD Siax (crisp textures, adjustable detail)":"NMKD Siax（くっきりした質感、ディテール調整可）",
 "no denoise levels - light built-in cleanup. Detail level: Faithful / Balanced / Detailed / Maximum = 40 / 60 / 80 / 100 % Siax":"ノイズ除去レベルなし - 軽いクリーンアップを内蔵。ディテールレベル：忠実 / バランス / 精細 / 最大 = Siax 40 / 60 / 80 / 100 %",
@@ -577,5 +579,14 @@
 "Split size accepts a whole number from 0 to %d only, without leading zeros.\n0 = automatic, 1 = no split.":"分割サイズには 0 から %d までの整数だけを入力できます (先頭に 0 を付けない)。\n0 = 自動、1 = 分割しない。",
 "Thread(s) accepts a whole number from 1 to %d only, without leading zeros.":"スレッド数には 1 から %d までの整数だけを入力できます (先頭に 0 を付けない)。",
 "invalid split-size argument (0-512)":"split-size の値が正しくありません (0-512)",
-"invalid threads argument (process 1-20)":"threads の値が正しくありません (処理 1-20)"
+"invalid threads argument (process 1-20)":"threads の値が正しくありません (処理 1-20)",
+"NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise), BSRGAN (2x, strong denoise), Nomos2 otf (only good in special cases: clean, detailed photos)":"NMKD Siax（よりシャープ、ディテール調整可）、LSDIR Compact（高速）、Real-ESRGAN General（高速、ノイズ除去を調整可）、RealESRNet x4plus（最も原画に忠実）、Real-ESRGAN x4plus（強いノイズ除去）、BSRGAN（2x、強いノイズ除去）、Nomos2 otf（特定の場合のみ有効：きれいで精細な写真）",
+"NMKD Superscale, Real-ESRGAN x4plus, BSRGAN (2x), NomosWebPhoto (only good in special cases: camera / phone noise in an otherwise good photo)":"NMKD Superscale、Real-ESRGAN x4plus、BSRGAN（2x）、NomosWebPhoto（特定の場合のみ有効：それ以外は良好な写真のカメラ / スマホのノイズ）",
+"ESRGAN (Helaman, 2024, CC-BY-4.0)":"ESRGAN（Helaman、2024、CC-BY-4.0）",
+"ESRGAN (cszn, 2021, Apache-2.0)":"ESRGAN（cszn、2021、Apache-2.0）",
+"no levels - built-in cleanup of noise, blur and JPEG":"レベルなし - ノイズ、ぼけ、JPEG の除去を内蔵",
+"no levels - built-in repair of noise, lens blur and JPEG / WebP":"レベルなし - ノイズ、レンズのぼけ、JPEG / WebP の修復を内蔵",
+"Research model (BSRGAN, ICCV 2021) trained on real-world damage: noise, blur and JPEG. A second native 2x photo model next to Real-ESRGAN x2plus, with a similar strong denoise and a slightly different look. 3x and 4x run the 2x network twice.":"実際の劣化（ノイズ、ぼけ、JPEG）で学習した研究モデル（BSRGAN、ICCV 2021）。Real-ESRGAN x2plus に次ぐ 2 つ目のネイティブ 2x 写真モデルで、同程度の強いノイズ除去と少し異なる仕上がりです。3x と 4x は 2x ネットワークを 2 回実行します。",
+"Only good in special cases. A newer photo model from the author of Nomos8kSC: on clean, detailed photos (fur, hair, plants) it gives more detail than Nomos8kSC, but it can look harsh, and on small or badly damaged images it keeps JPEG blocks and adds texture. Use Nomos8kSC for those.":"特定の場合のみ有効です。Nomos8kSC と同じ作者による新しい写真モデル：きれいで精細な写真（毛並み、髪、植物）では Nomos8kSC よりディテールが出ますが、硬い印象になることがあり、小さい画像や劣化のひどい画像では JPEG のブロックが残りテクスチャが加わります。そのような画像には Nomos8kSC を使ってください。",
+"Only good in special cases. Trained on realistic camera noise, lens blur and JPEG / WebP re-compression: on noisy camera or phone photos in otherwise good shape it removes the noise very cleanly, but on old, tiny or badly damaged images it adds speckles or a cracked-paint texture and keeps JPEG blocks. Use Nomos8kSC or Real-ESRGAN x4plus for those.":"特定の場合のみ有効です。実際のカメラノイズ、レンズのぼけ、JPEG / WebP の再圧縮で学習：それ以外は良好なカメラやスマホのノイズのある写真ではノイズをとてもきれいに除去しますが、古い画像、とても小さい画像、劣化のひどい画像では斑点やひび割れた塗装のような模様が加わり、JPEG のブロックが残ります。そのような画像には Nomos8kSC か Real-ESRGAN x4plus を使ってください。"
 }

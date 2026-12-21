@@ -2,9 +2,9 @@
 
 <p align="center"><img src="repicturer-logo.png" width="160" alt="RePicturer logo"></p>
 
-**RePicturer** is the world-best and most advanced free, open-source AI and Non-AI upscaler and denoiser for **Windows and Linux**.
+**RePicturer** is a super-advanced, free and open-source AI and Non-AI upscaler and denoiser for **Windows and Linux**.
 
-* **AI features:** An AI denoiser and an AI upscaler with **16 AI models**, for every kind of picture: 2D anime and
+* **AI features:** An AI denoiser and an AI upscaler with **19 AI models**, for every kind of picture: 2D anime and
   illustrations, real-life photos and even 3D renders.
 * **Non-AI features:** An image scaler with popular high-quality resampling filters (Lanczos, Bicubic, Spline36, Jinc ...).
 
@@ -20,7 +20,7 @@ RePicturer is an independent project; it is not affiliated with these projects o
 
 ## Download
 
-Get `RePicturer-windows.zip` or `RePicturer-linux.zip` from the **[Releases](https://github.com/Valdraath/repicturer/releases)** page, unzip it anywhere and start
+Get `RePicturer-windows.zip` or `RePicturer-linux.zip` from the **[latest release](https://github.com/Valdraath/repicturer/releases/latest)** page, unzip it anywhere and start
 `RePicturer.exe` (Windows) or `./RePicturer` (Linux). The release downloads contain the program, the converter and all models.
 
 ## OS requirement
@@ -85,10 +85,6 @@ Wayland desktop (Wayland through XWayland), OpenGL 3.0 and a **Vulkan driver**:
 * **Re-Detect GPU finds no GPU:** Install or update the Vulkan driver above. Without one, RePicturer still works on the CPU,
   only much slower.
 
-## Support the project
-
-If you like the project, consider supporting me at: **[paypal.me/TheRunningRiot](https://paypal.me/TheRunningRiot)**
-
 ## Features
 
 ### Four modes
@@ -101,7 +97,7 @@ If you like the project, consider supporting me at: **[paypal.me/TheRunningRiot]
 
 ### AI upscaling and denoising
 
-* **16 AI models on 3 engines** (waifu2x, Real-CUGAN and Real-ESRGAN), for anime and illustrations, line art and comics,
+* **19 AI models on 3 engines** (waifu2x, Real-CUGAN and Real-ESRGAN), for anime and illustrations, line art and comics,
   anime video frames, real-life photos, JPEG-damaged pictures, and photorealistic, stylized or noisy 3D renders. See
   [Models and filters](#models-and-filters).
 * **Denoise levels 0-3**, with a hover tip that explains what each level does for the chosen model.
@@ -211,7 +207,7 @@ If you like the project, consider supporting me at: **[paypal.me/TheRunningRiot]
 ```
 RePicturer(.exe)              the program
 repicturer-cli(.exe)          the converter (also usable from the command line)
-models-*/                     16 AI models
+models-*/                     19 AI models
 lang/                         10 languages
 fonts/                        Noto Sans fonts for every language
 crop_size_list.txt            split size presets
@@ -275,6 +271,9 @@ RePicturer folder. It is also online:
 | LSDIR Compact | Real-ESRGAN (Compact) | 4x | Clean photos and renders, fast: AI Scale Only keeps the most detail, Level 0-3 add more and more cleanup |
 | RealESRNet x4plus | Real-ESRGAN | 4x | Clean photos and renders: faithful, does not invent texture |
 | Real-ESRGAN x4plus | Real-ESRGAN | 2x (x2plus) 4x | Photos and realistic 3D: good, but its strong built-in denoise cannot be turned down and can wipe out detail |
+| BSRGAN | Real-ESRGAN (ESRGAN) | 2x | Photos: a second native 2x model next to x2plus, with a similar strong denoise |
+| Nomos2 otf | Real-ESRGAN (ESRGAN) | 4x | Only good in special cases: clean, detailed photos (more detail than Nomos8kSC, but harsh and blocky on small or damaged images) |
+| NomosWebPhoto | Real-ESRGAN (ESRGAN) | 4x | Only good in special cases: camera / phone noise in an otherwise good photo (adds speckles on old, tiny or damaged images) |
 | Real-ESRGAN x4plus anime | Real-ESRGAN | 4x | Strong cleanup of 2D art |
 | Real-ESRGAN animevideo v3 | Real-ESRGAN | 2x 3x 4x | Anime video frames / screenshots, very fast |
 | waifu2x CUnet | waifu2x | 2x | Co-best for 2D with Real-CUGAN SE: the most faithful to the original art, softer, safe for repeated denoising |
@@ -290,11 +289,11 @@ Any extra `models-*` folder you put next to the program appears in the model lis
 * Real-ESRGAN General: 0-3 = denoise strength 25 / 50 / 75 / 100 % (AI Scale Only = 0 %). The folder holds the official realesr-general-x4v3 and realesr-general-wdn-x4v3 networks blended at those strengths.
 * LSDIR Compact: AI Scale Only = no cleanup (4xLSDIRCompactN3); Level 0 = JPEG cleanup (C3), Level 1 = 75 % C3 + 25 % R3 (the author's own blend), Level 2 = 50 / 50, Level 3 = blur, noise and JPEG (R3).
 * NMKD Siax: the box becomes **Detail level** (Faithful / Balanced / Detailed / Maximum = 40 / 60 / 80 / 100 % Siax, blended with ESRGAN RRDB_PSNR_x4, the soft model it was trained from). It is not a denoise level and works in every mode.
-* The other Real-ESRGAN, NMKD and Nomos8kSC models: no levels, because the model removes noise, JPEG artifacts and blur by itself.
+* The other Real-ESRGAN, NMKD, Nomos and BSRGAN models: no levels, because the model removes noise, JPEG artifacts and blur by itself.
 
-**Heavy models:** Real-ESRGAN x4plus, RealESRNet x4plus, Nomos8kSC and NMKD Siax / Superscale are large 4x models. Thread(s) is locked at 1 for them: the GPU converts one picture at a time, so it does not run out of video memory.
+**Heavy models:** Real-ESRGAN x4plus, RealESRNet x4plus, Nomos8kSC, Nomos2 otf, NomosWebPhoto and NMKD Siax / Superscale are large 4x models, and BSRGAN is a large 2x model. Thread(s) is locked at 1 for them: the GPU converts one picture at a time, so it does not run out of video memory.
 
-**Model licenses:** waifu2x and Real-CUGAN are MIT, Real-ESRGAN (x4plus, RealESRNet, General, anime) is BSD-3-Clause, Nomos8kSC and LSDIR Compact are CC-BY-4.0 (by Helaman) and NMKD Siax / Superscale are WTFPL (by Nmkd). The community models were converted from PyTorch to ncnn for RePicturer; see `THIRD_PARTY_LICENSES.md` and the `LICENSE.txt` in their folders.
+**Model licenses:** waifu2x and Real-CUGAN are MIT, Real-ESRGAN (x4plus, RealESRNet, General, anime) is BSD-3-Clause, Nomos8kSC, Nomos2 otf, NomosWebPhoto and LSDIR Compact are CC-BY-4.0 (by Helaman), BSRGAN is Apache-2.0 (code) and MIT (weights, KAIR) and NMKD Siax / Superscale are WTFPL (by Nmkd). The community models were converted from PyTorch to ncnn for RePicturer; see `THIRD_PARTY_LICENSES.md` and the `LICENSE.txt` in their folders.
 
 ### Non-AI filters
 
@@ -360,7 +359,8 @@ Every bundled model and library allows free use, sharing and changes, also comme
 * **Real-CUGAN:** Bilibili AI Lab, MIT; ncnn port by nihui, MIT
 * **Real-ESRGAN models** (x4plus, x2plus, x4plus anime, animevideo v3, RealESRNet, General): Xintao Wang / Tencent ARC, BSD-3; Real-ESRGAN-ncnn-vulkan engine code, MIT
 * **NMKD Siax / Superscale:** Nmkd, WTFPL (fine-tuned from ESRGAN by Xintao Wang, Apache-2.0)
-* **Nomos8kSC, LSDIR Compact:** Helaman (Philip Hofmann), CC-BY-4.0 (converted to ncnn; LSDIR Compact levels 1-2 are weight blends)
+* **Nomos8kSC, Nomos2 otf, NomosWebPhoto, LSDIR Compact:** Helaman (Philip Hofmann), CC-BY-4.0 (converted to ncnn; LSDIR Compact levels 1-2 are weight blends)
+* **BSRGAN x2:** Kai Zhang et al. (cszn), Apache-2.0 (BSRGAN) / MIT (KAIR, the weights; converted to ncnn)
 * **ESRGAN** (RRDB_PSNR_x4, used for the NMKD Siax detail levels): Xintao Wang, Apache-2.0
 * **Libraries:** ncnn (Tencent, BSD-3), glslang, libwebp (BSD-3), OpenJPEG (BSD-2), zlib-ng (zlib), Dear ImGui (MIT), GLFW (zlib), stb (MIT / public domain), Noto Sans fonts (SIL OFL 1.1), Roboto (Apache-2.0)
 * **Languages:** The translations start from the waifu2x-caffe language files (MIT) and were completed for RePicturer; Ukrainian translation by Dymkom

@@ -161,7 +161,7 @@ repicturer-cli.exe -i art.png -o art-2x.png -g -1 -j 1:8:2
 
 | Tham số | Ý nghĩa |
 |---|---|
-| `-m`, `--model path` | thư mục model (mặc định `models-cunet`). Engine tự chọn theo thư mục: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` là waifu2x; `models-realcugan-se / -pro / -nose` là Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` là Real-ESRGAN |
+| `-m`, `--model path` | thư mục model (mặc định `models-cunet`). Engine tự chọn theo thư mục: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` là waifu2x; `models-realcugan-se / -pro / -nose` là Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-nomos2-otf`, `models-nomoswebphoto`, `models-bsrgan`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` là Real-ESRGAN |
 | `-n`, `--noise-level n` | mức khử nhiễu `-1` (không khử), `0`-`3` (mặc định 0). Real-CUGAN: 0 = bảo toàn. Real-ESRGAN General: độ mạnh khử nhiễu; LSDIR Compact: mức làm sạch; NMKD Siax: mức chi tiết 0-3; các model Real-ESRGAN khác tự làm sạch |
 | `-t`, `--split-size t` | `0` = tự động (mặc định), `1` = không chia (cả ảnh là 1 tile), `2`-`512` = tile có kích thước đó; mỗi GPU một giá trị nếu dùng nhiều GPU (`0,0`) |
 | `-c`, `--sync-gap n` | Sync gap của Real-CUGAN `0`-`3` (mặc định 3, 0 = tắt) |

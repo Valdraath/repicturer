@@ -166,7 +166,7 @@ GPU 透過 **Vulkan** 使用:請安裝 `libvulkan1` 和 Mesa 的 Vulkan 驅動�
 
 | 選項 | 意義 |
 |---|---|
-| `-m`, `--model path` | 模型資料夾 (預設 `models-cunet`)。引擎由資料夾決定:`models-cunet`、`models-upconv_7_*`、`models-upresnet10` 為 waifu2x;`models-realcugan-se / -pro / -nose` 為 Real-CUGAN;`models-realesrgan-*`、`models-realesr-*`、`models-realesrnet-x4plus`、`models-nomos8ksc`、`models-lsdir-compact`、`models-nmkd-siax / -superscale` 為 Real-ESRGAN |
+| `-m`, `--model path` | 模型資料夾 (預設 `models-cunet`)。引擎由資料夾決定:`models-cunet`、`models-upconv_7_*`、`models-upresnet10` 為 waifu2x;`models-realcugan-se / -pro / -nose` 為 Real-CUGAN;`models-realesrgan-*`、`models-realesr-*`、`models-realesrnet-x4plus`、`models-nomos8ksc`、`models-nomos2-otf`、`models-nomoswebphoto`、`models-bsrgan`、`models-lsdir-compact`、`models-nmkd-siax / -superscale` 為 Real-ESRGAN |
 | `-n`, `--noise-level n` | 降噪等級 `-1` (不降噪)、`0`-`3` (預設 0)。Real-CUGAN:0 = 保守。Real-ESRGAN General:降噪強度;LSDIR Compact:清理等級;NMKD Siax:細節等級 0-3;其他 Real-ESRGAN 模型會自行清理 |
 | `-t`, `--split-size t` | `0` = 自動 (預設),`1` = 不分割 (整張圖片作為 1 塊),`2`-`512` = 該大小的分割;多張 GPU 時每張一個值 (`0,0`) |
 | `-c`, `--sync-gap n` | Real-CUGAN 的 Sync gap `0`-`3` (預設 3,0 = 關閉) |

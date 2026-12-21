@@ -184,6 +184,9 @@
 "ModelRealCUGAN_Pro":"Real-CUGAN Pro - 插畫 / 動畫 (較銳利)",
 "ModelRealCUGAN_NoSE":"Real-CUGAN NoSE - 插畫,不降噪",
 "ModelRealESRGAN_x4plus":"Real-ESRGAN x4plus - 照片 / 寫實 3D（良好）",
+"ModelBSRGAN":"BSRGAN - 照片（2x，強力降噪）",
+"ModelNomos2_otf":"Nomos2 otf - 照片（僅適合特殊情況）",
+"ModelNomosWebPhoto":"NomosWebPhoto - 有雜訊的照片（僅適合特殊情況）",
 "ModelRealESRGAN_x4plus_anime":"Real-ESRGAN x4plus anime - 插畫 (強)",
 "ModelRealESR_animevideov3":"Real-ESRGAN animevideo v3 - 動畫影格 (快)",
 "ModelW2X_CUnet":"waifu2x CUnet - 插畫 (忠實)",
@@ -396,7 +399,6 @@
 "Balanced":"平衡",
 "Detailed":"細緻",
 "Maximum":"最大",
-"NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise)":"NMKD Siax（更銳利，可調細節）、LSDIR Compact（快速）、Real-ESRGAN General（快速，可調降噪）、RealESRNet x4plus（最忠於原圖）、Real-ESRGAN x4plus（強力降噪）",
 "Real-ESRGAN x4plus, Real-ESRGAN General (denoise Level 2-3), LSDIR Compact (denoise Level 0-1)":"Real-ESRGAN x4plus、Real-ESRGAN General（降噪等級 2-3）、LSDIR Compact（降噪等級 0-1）",
 "NMKD Siax (crisp textures, adjustable detail)":"NMKD Siax（質感清晰，可調細節）",
 "no denoise levels - light built-in cleanup. Detail level: Faithful / Balanced / Detailed / Maximum = 40 / 60 / 80 / 100 % Siax":"無降噪等級 - 內建輕度清理。細節等級：忠於原圖 / 平衡 / 細緻 / 最大 = 40 / 60 / 80 / 100 % Siax",
@@ -577,5 +579,14 @@
 "Split size accepts a whole number from 0 to %d only, without leading zeros.\n0 = automatic, 1 = no split.":"分割大小只接受 0 到 %d 的整數,不能有前導零。\n0 = 自動,1 = 不分割。",
 "Thread(s) accepts a whole number from 1 to %d only, without leading zeros.":"執行緒數只接受 1 到 %d 的整數,不能有前導零。",
 "invalid split-size argument (0-512)":"無效的 split-size 參數 (0-512)",
-"invalid threads argument (process 1-20)":"無效的 threads 參數 (處理 1-20)"
+"invalid threads argument (process 1-20)":"無效的 threads 參數 (處理 1-20)",
+"NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise), BSRGAN (2x, strong denoise), Nomos2 otf (only good in special cases: clean, detailed photos)":"NMKD Siax（更銳利，可調細節）、LSDIR Compact（快速）、Real-ESRGAN General（快速，可調降噪）、RealESRNet x4plus（最忠於原圖）、Real-ESRGAN x4plus（強力降噪）、BSRGAN（2x，強力降噪）、Nomos2 otf（僅適合特殊情況：乾淨、細節豐富的照片）",
+"NMKD Superscale, Real-ESRGAN x4plus, BSRGAN (2x), NomosWebPhoto (only good in special cases: camera / phone noise in an otherwise good photo)":"NMKD Superscale、Real-ESRGAN x4plus、BSRGAN（2x）、NomosWebPhoto（僅適合特殊情況：其他方面良好的照片中的相機 / 手機雜訊）",
+"ESRGAN (Helaman, 2024, CC-BY-4.0)":"ESRGAN（Helaman，2024，CC-BY-4.0）",
+"ESRGAN (cszn, 2021, Apache-2.0)":"ESRGAN（cszn，2021，Apache-2.0）",
+"no levels - built-in cleanup of noise, blur and JPEG":"無等級 - 內建清除雜訊、模糊與 JPEG 瑕疵",
+"no levels - built-in repair of noise, lens blur and JPEG / WebP":"無等級 - 內建修復雜訊、鏡頭模糊與 JPEG / WebP 瑕疵",
+"Research model (BSRGAN, ICCV 2021) trained on real-world damage: noise, blur and JPEG. A second native 2x photo model next to Real-ESRGAN x2plus, with a similar strong denoise and a slightly different look. 3x and 4x run the 2x network twice.":"研究模型（BSRGAN，ICCV 2021），以真實世界的損傷訓練：雜訊、模糊與 JPEG。是繼 Real-ESRGAN x2plus 之後第二個原生 2x 照片模型，降噪同樣強，效果略有不同。3x 與 4x 會執行兩次 2x 網路。",
+"Only good in special cases. A newer photo model from the author of Nomos8kSC: on clean, detailed photos (fur, hair, plants) it gives more detail than Nomos8kSC, but it can look harsh, and on small or badly damaged images it keeps JPEG blocks and adds texture. Use Nomos8kSC for those.":"僅適合特殊情況。Nomos8kSC 作者的較新照片模型：對於乾淨、細節豐富的照片（毛髮、頭髮、植物），細節比 Nomos8kSC 更多，但可能顯得生硬；對於小圖或損傷嚴重的影像，會保留 JPEG 方塊並加入紋理。這類影像請使用 Nomos8kSC。",
+"Only good in special cases. Trained on realistic camera noise, lens blur and JPEG / WebP re-compression: on noisy camera or phone photos in otherwise good shape it removes the noise very cleanly, but on old, tiny or badly damaged images it adds speckles or a cracked-paint texture and keeps JPEG blocks. Use Nomos8kSC or Real-ESRGAN x4plus for those.":"僅適合特殊情況。以真實的相機雜訊、鏡頭模糊與 JPEG / WebP 重新壓縮訓練：對於其他方面良好但有雜訊的相機或手機照片，能非常乾淨地去除雜訊；但對於老照片、很小或損傷嚴重的影像，會加入斑點或類似龜裂油漆的紋理，並保留 JPEG 方塊。這類影像請使用 Nomos8kSC 或 Real-ESRGAN x4plus。"
 }

@@ -184,6 +184,9 @@
 "ModelRealCUGAN_Pro":"Real-CUGAN Pro - ilustración / anime (más nítido)",
 "ModelRealCUGAN_NoSE":"Real-CUGAN NoSE - ilustración, sin reducción de ruido",
 "ModelRealESRGAN_x4plus":"Real-ESRGAN x4plus - foto / 3D realista (bueno)",
+"ModelBSRGAN":"BSRGAN - foto (2x, reducción de ruido fuerte)",
+"ModelNomos2_otf":"Nomos2 otf - foto (solo es bueno en casos especiales)",
+"ModelNomosWebPhoto":"NomosWebPhoto - foto con ruido (solo es bueno en casos especiales)",
 "ModelRealESRGAN_x4plus_anime":"Real-ESRGAN x4plus anime - ilustración (fuerte)",
 "ModelRealESR_animevideov3":"Real-ESRGAN animevideo v3 - fotogramas de anime (rápido)",
 "ModelW2X_CUnet":"waifu2x CUnet - ilustración (fiel)",
@@ -396,7 +399,6 @@
 "Balanced":"Medio",
 "Detailed":"Detallado",
 "Maximum":"Máximo",
-"NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise)":"NMKD Siax (más nítido, detalle ajustable), LSDIR Compact (rápido), Real-ESRGAN General (rápido, reducción de ruido ajustable), RealESRNet x4plus (el más fiel), Real-ESRGAN x4plus (reducción de ruido fuerte)",
 "Real-ESRGAN x4plus, Real-ESRGAN General (denoise Level 2-3), LSDIR Compact (denoise Level 0-1)":"Real-ESRGAN x4plus, Real-ESRGAN General (nivel de reducción de ruido 2-3), LSDIR Compact (nivel de reducción de ruido 0-1)",
 "NMKD Siax (crisp textures, adjustable detail)":"NMKD Siax (texturas nítidas, detalle ajustable)",
 "no denoise levels - light built-in cleanup. Detail level: Faithful / Balanced / Detailed / Maximum = 40 / 60 / 80 / 100 % Siax":"sin niveles de reducción de ruido - limpieza ligera integrada. Nivel de detalle: Fiel / Medio / Detallado / Máximo = 40 / 60 / 80 / 100 % Siax",
@@ -577,5 +579,14 @@
 "Split size accepts a whole number from 0 to %d only, without leading zeros.\n0 = automatic, 1 = no split.":"El tamaño de división solo acepta un número entero de 0 a %d, sin ceros a la izquierda.\n0 = automático, 1 = sin dividir.",
 "Thread(s) accepts a whole number from 1 to %d only, without leading zeros.":"Hilos solo acepta un número entero de 1 a %d, sin ceros a la izquierda.",
 "invalid split-size argument (0-512)":"argumento split-size no válido (0-512)",
-"invalid threads argument (process 1-20)":"argumento threads no válido (proceso 1-20)"
+"invalid threads argument (process 1-20)":"argumento threads no válido (proceso 1-20)",
+"NMKD Siax (sharper, adjustable detail), LSDIR Compact (fast), Real-ESRGAN General (fast, adjustable denoise), RealESRNet x4plus (most faithful), Real-ESRGAN x4plus (strong denoise), BSRGAN (2x, strong denoise), Nomos2 otf (only good in special cases: clean, detailed photos)":"NMKD Siax (más nítido, detalle ajustable), LSDIR Compact (rápido), Real-ESRGAN General (rápido, reducción de ruido ajustable), RealESRNet x4plus (el más fiel), Real-ESRGAN x4plus (reducción de ruido fuerte), BSRGAN (2x, reducción de ruido fuerte), Nomos2 otf (solo es bueno en casos especiales: fotos limpias y detalladas)",
+"NMKD Superscale, Real-ESRGAN x4plus, BSRGAN (2x), NomosWebPhoto (only good in special cases: camera / phone noise in an otherwise good photo)":"NMKD Superscale, Real-ESRGAN x4plus, BSRGAN (2x), NomosWebPhoto (solo es bueno en casos especiales: ruido de cámara / móvil en una foto por lo demás buena)",
+"ESRGAN (Helaman, 2024, CC-BY-4.0)":"ESRGAN (Helaman, 2024, CC-BY-4.0)",
+"ESRGAN (cszn, 2021, Apache-2.0)":"ESRGAN (cszn, 2021, Apache-2.0)",
+"no levels - built-in cleanup of noise, blur and JPEG":"sin niveles - limpieza de ruido, desenfoque y JPEG integrada",
+"no levels - built-in repair of noise, lens blur and JPEG / WebP":"sin niveles - reparación de ruido, desenfoque de lente y JPEG / WebP integrada",
+"Research model (BSRGAN, ICCV 2021) trained on real-world damage: noise, blur and JPEG. A second native 2x photo model next to Real-ESRGAN x2plus, with a similar strong denoise and a slightly different look. 3x and 4x run the 2x network twice.":"Modelo de investigación (BSRGAN, ICCV 2021) entrenado con daños del mundo real: ruido, desenfoque y JPEG. Un segundo modelo de foto 2x nativo junto a Real-ESRGAN x2plus, con una reducción de ruido fuerte parecida y un aspecto algo distinto. 3x y 4x ejecutan la red 2x dos veces.",
+"Only good in special cases. A newer photo model from the author of Nomos8kSC: on clean, detailed photos (fur, hair, plants) it gives more detail than Nomos8kSC, but it can look harsh, and on small or badly damaged images it keeps JPEG blocks and adds texture. Use Nomos8kSC for those.":"Solo es bueno en casos especiales. Un modelo de foto más nuevo del autor de Nomos8kSC: en fotos limpias y detalladas (pelaje, cabello, plantas) da más detalle que Nomos8kSC, pero puede verse áspero, y en imágenes pequeñas o muy dañadas conserva los bloques de JPEG y añade textura. Para esas, usa Nomos8kSC.",
+"Only good in special cases. Trained on realistic camera noise, lens blur and JPEG / WebP re-compression: on noisy camera or phone photos in otherwise good shape it removes the noise very cleanly, but on old, tiny or badly damaged images it adds speckles or a cracked-paint texture and keeps JPEG blocks. Use Nomos8kSC or Real-ESRGAN x4plus for those.":"Solo es bueno en casos especiales. Entrenado con ruido real de cámara, desenfoque de lente y recompresión JPEG / WebP: en fotos de cámara o móvil con ruido pero por lo demás buenas elimina el ruido de forma muy limpia; en cambio, en imágenes antiguas, muy pequeñas o muy dañadas añade puntitos o una textura de pintura agrietada y conserva los bloques de JPEG. Para esas, usa Nomos8kSC o Real-ESRGAN x4plus."
 }

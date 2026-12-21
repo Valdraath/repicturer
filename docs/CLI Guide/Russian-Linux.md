@@ -168,7 +168,7 @@ GPU используется через **Vulkan**: установите `libvul
 
 | Параметр | Значение |
 |---|---|
-| `-m`, `--model path` | папка модели (по умолчанию `models-cunet`). Движок определяется папкой: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` — waifu2x; `models-realcugan-se / -pro / -nose` — Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` — Real-ESRGAN |
+| `-m`, `--model path` | папка модели (по умолчанию `models-cunet`). Движок определяется папкой: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` — waifu2x; `models-realcugan-se / -pro / -nose` — Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-nomos2-otf`, `models-nomoswebphoto`, `models-bsrgan`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` — Real-ESRGAN |
 | `-n`, `--noise-level n` | уровень шума `-1` (без шумоподавления), `0`-`3` (по умолчанию 0). Real-CUGAN: 0 = бережный режим. Real-ESRGAN General: сила шумоподавления; LSDIR Compact: сила очистки; NMKD Siax: уровень деталей 0-3; остальные модели Real-ESRGAN чистят сами |
 | `-t`, `--split-size t` | `0` = авто (по умолчанию), `1` = без разбиения (всё изображение одним тайлом), `2`-`512` = тайлы такого размера; при нескольких GPU — по значению на каждый (`0,0`) |
 | `-c`, `--sync-gap n` | Sync gap для Real-CUGAN `0`-`3` (по умолчанию 3, 0 = выкл.) |

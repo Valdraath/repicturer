@@ -169,7 +169,7 @@ GPU використовується через **Vulkan**: установіть
 
 | Параметр | Значення |
 |---|---|
-| `-m`, `--model path` | тека моделі (типово `models-cunet`). Рушій визначається текою: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` — waifu2x; `models-realcugan-se / -pro / -nose` — Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` — Real-ESRGAN |
+| `-m`, `--model path` | тека моделі (типово `models-cunet`). Рушій визначається текою: `models-cunet`, `models-upconv_7_*`, `models-upresnet10` — waifu2x; `models-realcugan-se / -pro / -nose` — Real-CUGAN; `models-realesrgan-*`, `models-realesr-*`, `models-realesrnet-x4plus`, `models-nomos8ksc`, `models-nomos2-otf`, `models-nomoswebphoto`, `models-bsrgan`, `models-lsdir-compact`, `models-nmkd-siax / -superscale` — Real-ESRGAN |
 | `-n`, `--noise-level n` | рівень знешумлення `-1` (без нього), `0`-`3` (типово 0). Real-CUGAN: 0 = обережний. Real-ESRGAN General: сила знешумлення; LSDIR Compact: сила очищення; NMKD Siax: рівень деталей 0-3; інші моделі Real-ESRGAN очищують самі |
 | `-t`, `--split-size t` | `0` = авто (типово), `1` = без поділу (усе зображення одним блоком), `2`-`512` = блоки такого розміру; для кількох GPU — по значенню на кожен (`0,0`) |
 | `-c`, `--sync-gap n` | Sync gap для Real-CUGAN `0`-`3` (типово 3, 0 = вимк.) |
